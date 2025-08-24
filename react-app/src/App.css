@@ -1,0 +1,42 @@
+.App {
+  text-align: center;
+  padding: 2rem;
+}
+
+.header {
+  display: grid;
+  place-items: center;
+  gap: 0.5rem;
+}
+
+.logo {
+  height: 5rem;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+.tag { color: #94a3b8; margin: 0; }
+
+.card {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+button {
+  appearance: none;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover { background: #0ea5e9; border-color: #0284c7; }
+
+.read-the-docs { color: #94a3b8; }

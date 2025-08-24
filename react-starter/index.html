@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Starter</title>
+    <style>
+      :root { color-scheme: light dark; }
+      * { box-sizing: border-box; }
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+        margin: 0;
+        padding: 2rem;
+        display: grid;
+        place-items: start center;
+        min-height: 100vh;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      .app {
+        max-width: 720px;
+        width: 100%;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 6px 30px rgba(0,0,0,0.3);
+      }
+      h1 { margin: 0 0 0.5rem; font-weight: 700; letter-spacing: 0.4px; }
+      p { margin: 0.25rem 0 1rem; color: #94a3b8; }
+      button {
+        appearance: none;
+        border: 1px solid #334155;
+        background: #1e293b;
+        color: #fff;
+        padding: 0.6rem 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 120ms ease, border-color 120ms ease, transform 60ms ease;
+      }
+      button:hover { background: #0ea5e9; border-color: #0284c7; }
+      button:active { transform: translateY(1px); }
+      input {
+        width: 100%;
+        padding: 0.6rem 0.7rem;
+        border-radius: 8px;
+        border: 1px solid #334155;
+        background: #0b1220;
+        color: #e2e8f0;
+      }
+      .row { display: flex; gap: 0.5rem; align-items: center; margin: 0 0 1rem; flex-wrap: wrap; }
+      ul { margin-top: 0.75rem; padding-left: 1rem; }
+      code { background: rgba(0,0,0,0.3); padding: 0.1rem 0.4rem; border-radius: 4px; }
+      a { color: #38bdf8; }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <h1>React Starter</h1>
+      <p>You're running React without any build step. Edit this file and reload.</p>
+      <div id="root"></div>
+      <p style="margin-top:1rem;font-size:0.9rem;color:#94a3b8">
+        Tip: For a production app, initialize a project with a bundler like <a href="https://vitejs.dev/guide/" target="_blank" rel="noreferrer">Vite</a>.
+      </p>
+    </div>
+
+    <!-- React 18 UMD builds -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- Babel standalone to transform JSX in-browser (development only) -->
+    <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+
+      function App() {
+        const [count, setCount] = useState(0);
+        const [text, setText] = useState('');
+
+        useEffect(() => {
+          document.title = 'Count: ' + count;
+        }, [count]);
+
+        return (
+          <main>
+            <p>
+              Edit <code>index.html</code> to modify this component.
+            </p>
+            <div className="row">
+              <button onClick={() => setCount(c => c + 1)}>Count: {count}</button>
+              <button onClick={() => setCount(0)}>Reset</button>
+            </div>
+            <input
+              placeholder="Type and see it below"
+              value={text}
+              onChange={e => setText(e.target.value)}
+            />
+            <ul>
+              {['React', 'JSX', 'Hooks'].map((item, idx) => (
+                <li key={idx}>{item}</li>
+              ))}
+            </ul>
+            {text && <p>You typed: {text}</p>}
+          </main>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
